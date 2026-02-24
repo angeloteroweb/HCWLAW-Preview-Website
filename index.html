@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hastings, Cohan & Walsh, LLP — Connecticut Personal Injury Lawyers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --charcoal: #1C1C28;
+  --charcoal-deep: #111118;
+  --slate-900: #1E293B;
+  --copper: #B8723B;
+  --copper-light: #D4955E;
+  --copper-glow: rgba(184,114,59,0.12);
+  --copper-warm: #A0622F;
+  --ivory: #FAF8F5;
+  --warm-white: #F5F2EE;
+  --stone: #E8E3DC;
+  --text-dark: #1C1C28;
+  --text-body: #4A4A5A;
+  --text-muted: #7A7A8A;
+  --white: #FFFFFF;
+  --green-trust: #1B7340;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Outfit', sans-serif;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.08);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.12);
+  --shadow-glow: 0 8px 40px rgba(184,114,59,0.15);
+  --radius: 8px;
+  --radius-lg: 16px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);color:var(--text-body);background:var(--white);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ====== UTILITY ====== */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section-pad{padding:100px 0}
+
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 34px;font-family:var(--sans);font-weight:600;
+  font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  border-radius:var(--radius);
+}
+.btn-copper{background:var(--copper);color:var(--white)}
+.btn-copper:hover{background:var(--copper-light);transform:translateY(-2px);box-shadow:var(--shadow-glow)}
+.btn-dark{background:var(--charcoal);color:var(--white)}
+.btn-dark:hover{background:var(--charcoal-deep);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.btn-outline-light{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,0.3)}
+.btn-outline-light:hover{border-color:var(--copper-light);color:var(--copper-light)}
+.btn-outline-dark{background:transparent;color:var(--charcoal);border:2px solid var(--stone)}
+.btn-outline-dark:hover{border-color:var(--copper);color:var(--copper)}
+.btn-arrow::after{content:'→';transition:transform 0.3s}
+.btn-arrow:hover::after{transform:translateX(4px)}
+
+.section-label{
+  font-family:var(--sans);font-weight:600;font-size:0.72rem;
+  letter-spacing:3.5px;text-transform:uppercase;color:var(--copper);
+  margin-bottom:14px;display:flex;align-items:center;gap:12px;
+}
+.section-label::before{content:'';width:28px;height:1.5px;background:var(--copper)}
+.section-title{font-family:var(--serif);font-weight:700;color:var(--charcoal);line-height:1.12;margin-bottom:18px}
+.section-title.xl{font-size:clamp(2.4rem,4.5vw,3.4rem)}
+.section-title.lg{font-size:clamp(2rem,3.5vw,2.8rem)}
+.section-title.md{font-size:clamp(1.6rem,2.8vw,2.2rem)}
+.section-sub{font-size:1rem;color:var(--text-muted);max-width:600px;line-height:1.8}
+
+/* ====== PRELOADER ====== */
+.preloader{position:fixed;inset:0;z-index:9999;background:var(--charcoal-deep);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:opacity 0.6s,visibility 0.6s}
+.preloader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.preloader-text{font-family:var(--serif);font-size:1.4rem;color:var(--white);letter-spacing:2px;opacity:0.6}
+.preloader-line{width:100px;height:2px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden}
+.preloader-line::after{content:'';display:block;width:100%;height:100%;background:var(--copper);animation:preload 1s ease-in-out forwards}
+@keyframes preload{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+
+/* ====== TOPBAR ====== */
+.topbar{background:var(--charcoal-deep);padding:10px 0;font-size:0.78rem;color:rgba(255,255,255,0.55);border-bottom:1px solid rgba(255,255,255,0.04)}
+.topbar-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.topbar a{color:rgba(255,255,255,0.75);text-decoration:none;transition:color 0.3s}
+.topbar a:hover{color:var(--copper-light)}
+.topbar-left{display:flex;gap:20px;align-items:center}
+.topbar-right{display:flex;gap:16px;align-items:center}
+.topbar-right .phone{color:var(--copper-light);font-weight:700;font-size:0.85rem}
+
+/* ====== NAVBAR ====== */
+.navbar{position:sticky;top:0;z-index:1000;background:rgba(28,28,40,0.97);backdrop-filter:blur(24px);border-bottom:1px solid rgba(184,114,59,0.08);transition:all 0.4s}
+.navbar.scrolled{box-shadow:0 4px 30px rgba(0,0,0,0.25)}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;padding:0 24px;max-width:1200px;margin:0 auto;height:76px}
+.logo{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:0.3px}
+.logo-accent{color:var(--copper-light);font-weight:400}
+.nav-links{display:flex;gap:28px;align-items:center;list-style:none}
+.nav-links a{font-size:0.82rem;font-weight:500;color:rgba(255,255,255,0.7);text-decoration:none;letter-spacing:0.3px;transition:color 0.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--copper);transition:width 0.3s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:10px 22px!important;background:var(--copper)!important;color:var(--white)!important;border-radius:var(--radius)!important;font-weight:600!important}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--copper-light)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px}
+.hamburger span{width:22px;height:2px;background:var(--white);border-radius:2px;transition:all 0.3s}
+
+/* ====== MOBILE NAV ====== */
+.mobile-nav{position:fixed;inset:0;z-index:999;background:rgba(17,17,24,0.98);backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:0;visibility:hidden;transition:all 0.4s}
+.mobile-nav.open{opacity:1;visibility:visible}
+.mobile-nav a{font-family:var(--serif);font-size:1.6rem;color:var(--white);text-decoration:none;transition:color 0.3s}
+.mobile-nav a:hover{color:var(--copper)}
+.mobile-nav .close-btn{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--white);font-size:1.5rem;cursor:pointer}
+
+/* ====== HERO ====== */
+.hero{position:relative;min-height:94vh;display:flex;align-items:center;background:var(--charcoal-deep);overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(160deg,var(--charcoal-deep) 0%,#1A1F35 40%,#1E2A3A 70%,#0F1A28 100%)}
+.hero-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 75% 30%,rgba(184,114,59,0.07) 0%,transparent 55%),radial-gradient(ellipse at 25% 80%,rgba(184,114,59,0.03) 0%,transparent 40%)}
+.hero-grain{position:absolute;inset:0;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")}
+
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.15fr 0.85fr;gap:60px;align-items:center}
+.hero-text{animation:fadeUp 1s ease 0.3s both}
+
+.hero-trust-row{display:flex;gap:16px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+.hero-trust-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:50px;font-size:0.7rem;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.badge-gold{background:rgba(184,114,59,0.15);border:1px solid rgba(184,114,59,0.25);color:var(--copper-light)}
+.badge-green{background:rgba(27,115,64,0.12);border:1px solid rgba(27,115,64,0.2);color:#4ADE80}
+
+.hero-title{font-family:var(--serif);font-size:clamp(2.6rem,5vw,4rem);font-weight:800;color:var(--white);line-height:1.06;margin-bottom:24px}
+.hero-title em{font-style:italic;color:var(--copper-light);font-weight:500}
+.hero-desc{font-size:1.05rem;color:rgba(255,255,255,0.6);line-height:1.85;max-width:530px;margin-bottom:32px}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+
+/* HERO AUTHORITY STRIP - differentiators front and center */
+.hero-authority{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.06)}
+.authority-item{text-align:left}
+.authority-num{font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--copper-light);line-height:1}
+.authority-label{font-size:0.72rem;color:rgba(255,255,255,0.45);margin-top:4px;line-height:1.4;text-transform:uppercase;letter-spacing:0.8px}
+
+.hero-right{animation:fadeUp 1s ease 0.5s both}
+
+/* HERO VIDEO EMBED PLACEHOLDER */
+.hero-video-placeholder{
+  position:relative;width:100%;aspect-ratio:16/10;border-radius:var(--radius-lg);
+  background:linear-gradient(145deg,rgba(184,114,59,0.06),rgba(184,114,59,0.02));
+  border:1px solid rgba(184,114,59,0.12);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:32px;text-align:center;
+}
+.video-play-ring{
+  width:72px;height:72px;border-radius:50%;border:2px solid rgba(184,114,59,0.4);
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(184,114,59,0.08);cursor:pointer;transition:all 0.4s;
+}
+.video-play-ring:hover{background:var(--copper);border-color:var(--copper);transform:scale(1.08)}
+.video-play-ring span{color:var(--copper-light);font-size:1.6rem;margin-left:4px;transition:color 0.3s}
+.video-play-ring:hover span{color:var(--white)}
+.hero-video-placeholder .vid-label{font-size:0.82rem;color:rgba(255,255,255,0.5);font-weight:500}
+.hero-video-placeholder .vid-note{font-size:0.7rem;color:rgba(255,255,255,0.25);max-width:260px;line-height:1.5}
+
+/* Floating card on video */
+.hero-float{
+  position:absolute;bottom:-14px;left:-14px;background:var(--white);padding:16px 20px;
+  border-radius:10px;box-shadow:var(--shadow-lg);animation:floatCard 3s ease-in-out infinite alternate;
+}
+.hero-float-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--charcoal);line-height:1.2}
+.hero-float-sub{font-size:0.68rem;color:var(--text-muted);margin-top:2px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatCard{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+
+/* ====== AUTHORITY BANNER ====== */
+.authority-banner{background:var(--ivory);border-top:1px solid var(--stone);border-bottom:1px solid var(--stone);padding:48px 0;position:relative;overflow:hidden}
+.authority-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(184,114,59,0.04),transparent 70%)}
+.auth-inner{position:relative;z-index:1;text-align:center;max-width:900px;margin:0 auto}
+.auth-headline{font-family:var(--serif);font-size:clamp(1.4rem,2.8vw,2rem);font-weight:600;color:var(--charcoal);line-height:1.3;margin-bottom:24px}
+.auth-headline em{color:var(--copper);font-style:italic}
+.auth-badges{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;align-items:center}
+.auth-badge{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:140px}
+.auth-badge-icon{width:52px;height:52px;border-radius:50%;background:var(--copper-glow);border:1.5px solid rgba(184,114,59,0.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--copper)}
+.auth-badge-text{font-size:0.75rem;font-weight:600;color:var(--text-dark);text-align:center;line-height:1.3;text-transform:uppercase;letter-spacing:0.5px}
+
+/* ====== DON'T TALK TO INSURANCE - CALLOUT ====== */
+.callout-section{background:var(--white);padding:80px 0}
+.callout-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.callout-box{
+  background:linear-gradient(135deg,#FFF7ED,#FEF3E2);
+  border:1px solid rgba(184,114,59,0.18);border-left:4px solid var(--copper);
+  border-radius:var(--radius-lg);padding:40px 36px;
+}
+.callout-box h3{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--charcoal);margin-bottom:14px;line-height:1.25}
+.callout-box p{font-size:0.92rem;color:var(--text-body);line-height:1.8;margin-bottom:16px}
+.callout-box .emphasis{font-weight:700;color:var(--copper-warm)}
+.callout-points{display:flex;flex-direction:column;gap:20px}
+.callout-point{display:flex;gap:14px;align-items:flex-start}
+.callout-point-icon{
+  width:40px;height:40px;border-radius:10px;background:var(--copper-glow);
+  display:flex;align-items:center;justify-content:center;color:var(--copper);
+  font-size:1rem;flex-shrink:0;border:1px solid rgba(184,114,59,0.12);
+}
+.callout-point h4{font-weight:700;color:var(--charcoal);font-size:0.92rem;margin-bottom:2px}
+.callout-point p{font-size:0.85rem;color:var(--text-muted);line-height:1.6}
+
+/* ====== PRACTICE AREAS ====== */
+.practice{background:var(--ivory)}
+.pa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:44px}
+.pa-card{
+  background:var(--white);padding:30px 24px;border-radius:var(--radius-lg);
+  border:1px solid var(--stone);position:relative;overflow:hidden;
+  transition:all 0.4s;cursor:pointer;
+}
+.pa-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2.5px;background:var(--copper);transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.pa-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:rgba(184,114,59,0.2)}
+.pa-card:hover::before{transform:scaleX(1)}
+.pa-icon{width:44px;height:44px;border-radius:10px;background:var(--copper-glow);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--copper);margin-bottom:16px;border:1px solid rgba(184,114,59,0.1)}
+.pa-card h3{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--charcoal);margin-bottom:8px}
+.pa-card p{font-size:0.82rem;color:var(--text-muted);line-height:1.6}
+
+/* ====== CASE RESULTS ====== */
+.results{background:var(--charcoal-deep);position:relative;overflow:hidden}
+.results::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 40% 50%,rgba(184,114,59,0.05),transparent 65%)}
+.results-header{text-align:center;margin-bottom:56px;position:relative;z-index:1}
+.results-header .section-title{color:var(--white)}
+.results-header .section-sub{color:rgba(255,255,255,0.5);margin:0 auto}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;position:relative;z-index:1}
+.result-card{
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);
+  border-radius:var(--radius-lg);padding:32px 24px;text-align:center;
+  transition:all 0.4s;
+}
+.result-card:hover{background:rgba(255,255,255,0.06);border-color:rgba(184,114,59,0.25);transform:translateY(-3px)}
+.result-amount{font-family:var(--serif);font-size:2.2rem;font-weight:700;color:var(--copper-light);margin-bottom:6px}
+.result-type{font-size:0.85rem;color:rgba(255,255,255,0.85);font-weight:600;margin-bottom:4px}
+.result-desc{font-size:0.72rem;color:rgba(255,255,255,0.35)}
+.results-note{text-align:center;margin-top:28px;position:relative;z-index:1}
+.results-note p{font-size:0.72rem;color:rgba(255,255,255,0.25);font-style:italic}
+
+/* ====== ATTORNEYS ====== */
+.attorneys{background:var(--white)}
+.att-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+.att-card{background:var(--ivory);border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--stone);transition:all 0.4s}
+.att-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px)}
+.att-photo{
+  width:100%;aspect-ratio:3/3.2;position:relative;
+  background:linear-gradient(145deg,var(--charcoal-deep),#1E2A3A);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;padding:20px;text-align:center;
+}
+.att-photo .img-icon{width:52px;height:52px;border-radius:50%;border:2px solid rgba(184,114,59,0.25);display:flex;align-items:center;justify-content:center;color:var(--copper);font-size:1.3rem}
+.att-photo .img-label{font-size:0.72rem;color:rgba(255,255,255,0.45);font-weight:500;letter-spacing:1px;text-transform:uppercase}
+.att-photo .img-note{font-size:0.65rem;color:rgba(255,255,255,0.25);max-width:180px;line-height:1.4}
+.att-info{padding:24px}
+.att-info h3{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--charcoal);margin-bottom:4px}
+.att-info .role{font-size:0.72rem;color:var(--copper);font-weight:600;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.att-info p{font-size:0.82rem;color:var(--text-muted);line-height:1.6;margin-bottom:12px}
+.att-creds{display:flex;gap:6px;flex-wrap:wrap}
+.att-creds span{font-size:0.65rem;padding:3px 8px;border-radius:4px;background:var(--copper-glow);color:var(--copper);font-weight:600}
+
+/* ====== TESTIMONIALS ====== */
+.testimonials{background:var(--ivory)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;margin-top:44px}
+.testi-card{background:var(--white);border-radius:var(--radius-lg);padding:28px;border:1px solid var(--stone);transition:all 0.4s}
+.testi-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.testi-stars{color:var(--copper);font-size:0.8rem;letter-spacing:2px;margin-bottom:14px}
+.testi-quote{font-family:var(--serif);font-size:1.05rem;font-weight:500;color:var(--charcoal);line-height:1.55;margin-bottom:18px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-avatar{width:36px;height:36px;border-radius:50%;background:var(--copper-glow);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:var(--copper);font-size:0.8rem}
+.testi-name{font-weight:700;font-size:0.8rem;color:var(--charcoal)}
+.testi-ctx{font-size:0.68rem;color:var(--text-muted)}
+.testi-verified{font-size:0.65rem;color:var(--green-trust);font-weight:600;display:flex;align-items:center;gap:3px}
+
+/* ====== BLOG ====== */
+.blog{background:var(--white)}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.blog-card{border-radius:var(--radius-lg);overflow:hidden;background:var(--white);border:1px solid var(--stone);transition:all 0.4s}
+.blog-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px)}
+.blog-thumb{
+  width:100%;aspect-ratio:16/9;
+  background:linear-gradient(145deg,var(--warm-white),#E8E3DC);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;
+}
+.blog-thumb .img-icon{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(184,114,59,0.25);display:flex;align-items:center;justify-content:center;color:var(--copper);font-size:0.85rem;background:var(--white)}
+.blog-thumb .img-label{font-size:0.68rem;color:var(--text-muted);font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.blog-body{padding:22px}
+.blog-tag{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--copper);margin-bottom:8px}
+.blog-body h3{font-family:var(--serif);font-size:1.1rem;font-weight:600;color:var(--charcoal);margin-bottom:8px;line-height:1.3}
+.blog-body p{font-size:0.82rem;color:var(--text-muted);line-height:1.6;margin-bottom:12px}
+.blog-meta{font-size:0.68rem;color:rgba(0,0,0,0.3)}
+
+/* ====== GUARANTEE BANNER ====== */
+.guarantee{
+  background:linear-gradient(135deg,#FFF9F0,#FFF5E6);
+  border-top:1px solid rgba(184,114,59,0.1);border-bottom:1px solid rgba(184,114,59,0.1);
+  padding:48px 0;text-align:center;
+}
+.guarantee-inner{max-width:700px;margin:0 auto}
+.guarantee h2{font-family:var(--serif);font-size:1.6rem;color:var(--charcoal);font-weight:700;margin-bottom:12px}
+.guarantee p{font-size:0.92rem;color:var(--text-body);line-height:1.7}
+.guarantee-badges{display:flex;justify-content:center;gap:40px;margin-top:24px;flex-wrap:wrap}
+.g-badge{display:flex;flex-direction:column;align-items:center;gap:4px}
+.g-badge-circle{width:48px;height:48px;border-radius:50%;background:var(--copper-glow);border:1.5px solid rgba(184,114,59,0.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--copper)}
+.g-badge-text{font-size:0.7rem;font-weight:600;color:var(--text-dark);text-transform:uppercase;letter-spacing:0.5px}
+
+/* ====== CTA ====== */
+.cta-section{background:var(--charcoal-deep);padding:100px 0;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(184,114,59,0.06),transparent 65%)}
+.cta-content{position:relative;z-index:1;max-width:680px;margin:0 auto}
+.cta-content .section-title{color:var(--white)}
+.cta-desc{font-size:1rem;color:rgba(255,255,255,0.55);margin-bottom:32px;line-height:1.8}
+.cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-phone{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:var(--copper-light);margin-top:36px;display:block;text-decoration:none;transition:color 0.3s}
+.cta-phone:hover{color:var(--white)}
+.cta-avail{font-size:0.72rem;color:rgba(255,255,255,0.3);margin-top:8px;text-transform:uppercase;letter-spacing:2px}
+
+/* ====== CONTACT ====== */
+.contact{background:var(--ivory)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:24px}
+.contact-item{display:flex;gap:12px}
+.contact-icon{width:40px;height:40px;border-radius:10px;background:var(--copper-glow);display:flex;align-items:center;justify-content:center;color:var(--copper);font-size:0.9rem;flex-shrink:0;border:1px solid rgba(184,114,59,0.1)}
+.contact-item h4{font-weight:700;color:var(--charcoal);font-size:0.88rem;margin-bottom:2px}
+.contact-item p{font-size:0.82rem;color:var(--text-muted)}
+.contact-item a{color:var(--copper);text-decoration:none;font-weight:600}
+.contact-form-wrap{background:var(--white);border-radius:var(--radius-lg);padding:36px;border:1px solid var(--stone);box-shadow:var(--shadow-sm)}
+.contact-form-wrap h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--charcoal);margin-bottom:4px}
+.contact-form-wrap .sub{font-size:0.82rem;color:var(--text-muted);margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-group{display:flex;flex-direction:column}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:0.7rem;font-weight:600;color:var(--charcoal);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.form-group input,.form-group textarea,.form-group select{
+  padding:11px 14px;border:1px solid var(--stone);border-radius:var(--radius);
+  font-family:var(--sans);font-size:0.88rem;color:var(--text-dark);
+  transition:border-color 0.3s;outline:none;background:var(--white);
+}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--copper)}
+.form-group textarea{resize:vertical;min-height:80px}
+
+/* ====== FOOTER ====== */
+.footer{background:var(--charcoal-deep);padding:56px 0 0;color:rgba(255,255,255,0.55)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.footer-brand .logo{font-size:1.2rem;margin-bottom:14px;display:inline-block}
+.footer-brand p{font-size:0.82rem;line-height:1.7;max-width:280px}
+.footer h4{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--copper);margin-bottom:16px}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer ul a{font-size:0.82rem;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.3s}
+.footer ul a:hover{color:var(--copper-light)}
+.footer-bottom{padding:20px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:0.72rem;color:rgba(255,255,255,0.25)}
+.footer-bottom a{color:rgba(255,255,255,0.35);text-decoration:none}
+.footer-bottom a:hover{color:var(--copper)}
+
+/* ====== SCROLL ANIMATIONS ====== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ====== RESPONSIVE ====== */
+@media(max-width:1024px){
+  .hero-content{grid-template-columns:1fr;text-align:center}
+  .hero-right{display:none}
+  .hero-desc{margin:0 auto 32px}
+  .hero-buttons{justify-content:center}
+  .hero-authority{justify-items:center}
+  .callout-grid{grid-template-columns:1fr}
+  .att-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .blog-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .section-pad{padding:64px 0}
+  .topbar{display:none}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{min-height:80vh}
+  .hero-authority{grid-template-columns:repeat(3,1fr);gap:12px}
+  .results-grid{grid-template-columns:1fr 1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .blog-grid{grid-template-columns:1fr}
+  .att-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .pa-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+  .auth-badges{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-text">HCW</div>
+  <div class="preloader-line"></div>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-btn" onclick="closeMobileNav()">✕</button>
+  <a href="#home" onclick="closeMobileNav()">Home</a>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#practice" onclick="closeMobileNav()">Practice Areas</a>
+  <a href="#results" onclick="closeMobileNav()">Results</a>
+  <a href="#attorneys" onclick="closeMobileNav()">Attorneys</a>
+  <a href="#testimonials" onclick="closeMobileNav()">Reviews</a>
+  <a href="#blog" onclick="closeMobileNav()">Blog</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-left">
+      <span>📍 Ridgefield, CT — Serving All of Connecticut</span>
+      <span>|</span>
+      <a href="mailto:info@hcwlaw.com">info@hcwlaw.com</a>
+    </div>
+    <div class="topbar-right">
+      <span>Free Consultation — No Fee Unless We Win</span>
+      <a href="tel:2034387450" class="phone">(203) 438-7450</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">Hastings, Cohan <span class="logo-accent">&</span> Walsh</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#practice">Practice Areas</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#attorneys">Attorneys</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact" class="nav-cta">Free Consultation</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero" id="home">
+  <div class="hero-bg"><div class="hero-grain"></div></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-trust-row">
+        <span class="hero-trust-badge badge-gold">★ 5.0 — 116 Google Reviews</span>
+        <span class="hero-trust-badge badge-green">✓ No Fee Unless We Win</span>
+      </div>
+      <h1 class="hero-title">Connecticut's Most<br><em>Trusted Injury Lawyers.</em></h1>
+      <p class="hero-desc">When an accident turns your life upside down, you need attorneys who have literally written the book on personal injury law. Hastings, Cohan & Walsh has done it 10 times — and trained at Harvard to negotiate your best outcome.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-copper btn-arrow">Free Case Evaluation</a>
+        <a href="tel:2034387450" class="btn btn-outline-light">Call (203) 438-7450</a>
+      </div>
+      <div class="hero-authority">
+        <div class="authority-item">
+          <div class="authority-num">10</div>
+          <div class="authority-label">Books Published<br>on Injury Law</div>
+        </div>
+        <div class="authority-item">
+          <div class="authority-num">116</div>
+          <div class="authority-label">5-Star Google<br>Reviews</div>
+        </div>
+        <div class="authority-item">
+          <div class="authority-num">30+</div>
+          <div class="authority-label">Years Collective<br>Experience</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-video-placeholder">
+        <div class="video-play-ring"><span>▶</span></div>
+        <div class="vid-label">Attorney Introduction Video</div>
+        <div class="vid-note">Embed a short 60–90 second video introduction from Richard Hastings here. Video builds trust 2× faster than text.</div>
+        <div class="hero-float">
+          <div class="hero-float-title">Harvard-Trained Mediator</div>
+          <div class="hero-float-sub">Advanced Negotiation & Mediation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== AUTHORITY BANNER ====== -->
+<section class="authority-banner reveal">
+  <div class="container auth-inner">
+    <h2 class="auth-headline">Our attorneys have <em>literally written the book</em> on personal injury law — <em>10 times.</em><br>Lawyers across the country pay thousands to learn what we'll do for you.</h2>
+    <div class="auth-badges">
+      <div class="auth-badge">
+        <div class="auth-badge-icon">📚</div>
+        <div class="auth-badge-text">10 Books<br>Published</div>
+      </div>
+      <div class="auth-badge">
+        <div class="auth-badge-icon">🎓</div>
+        <div class="auth-badge-text">Harvard Law<br>Mediation Training</div>
+      </div>
+      <div class="auth-badge">
+        <div class="auth-badge-icon">🏆</div>
+        <div class="auth-badge-text">CT Super<br>Lawyer</div>
+      </div>
+      <div class="auth-badge">
+        <div class="auth-badge-icon">⚖</div>
+        <div class="auth-badge-text">Top 100<br>Trial Lawyers</div>
+      </div>
+      <div class="auth-badge">
+        <div class="auth-badge-icon">★</div>
+        <div class="auth-badge-text">AV Rated<br>Martindale</div>
+      </div>
+      <div class="auth-badge">
+        <div class="auth-badge-icon">🎤</div>
+        <div class="auth-badge-text">National<br>Lecturer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== DON'T TALK TO INSURANCE — CALLOUT ====== -->
+<section class="callout-section" id="about">
+  <div class="container callout-grid">
+    <div class="reveal">
+      <div class="callout-box">
+        <h3>⚠ Don't Talk to the Insurance Company Until You Call Us.</h3>
+        <p>If you were injured and it was somebody else's fault, you may be able to recover damages — <span class="emphasis">even if you were partially at fault.</span></p>
+        <p>Insurance adjusters are trained to minimize your payout. They may contact you quickly, sound sympathetic, and offer a settlement that's a fraction of what your case is worth. <span class="emphasis">Anything you say can and will be used against you.</span></p>
+        <p>Our consultations are free, confidential, and carry no obligation — even if you never hire us. <span class="emphasis">Don't wait.</span> There are strict deadlines for filing claims in Connecticut.</p>
+        <a href="#contact" class="btn btn-copper btn-arrow" style="margin-top:12px;">Get Free Advice Now</a>
+      </div>
+    </div>
+    <div class="callout-points reveal">
+      <div class="callout-point">
+        <div class="callout-point-icon">🛡</div>
+        <div>
+          <h4>Your Attorney Handles Your Case — Not a Paralegal</h4>
+          <p>You'll work directly with a named partner. We never pass your case off to junior staff.</p>
+        </div>
+      </div>
+      <div class="callout-point">
+        <div class="callout-point-icon">💰</div>
+        <div>
+          <h4>No Cost, No Fee, 30-Day Guarantee</h4>
+          <p>We don't get paid unless we win. Plus, if you're not satisfied within 30 days, walk away free.</p>
+        </div>
+      </div>
+      <div class="callout-point">
+        <div class="callout-point-icon">📖</div>
+        <div>
+          <h4>We Wrote the Book — Literally</h4>
+          <p>10 books published on injury law. Lawyers pay us thousands for the strategies we'll use for you.</p>
+        </div>
+      </div>
+      <div class="callout-point">
+        <div class="callout-point-icon">🎓</div>
+        <div>
+          <h4>Harvard-Trained Negotiators</h4>
+          <p>Advanced mediation and negotiation training from Harvard Law School and University of Windsor.</p>
+        </div>
+      </div>
+      <div class="callout-point">
+        <div class="callout-point-icon">⏰</div>
+        <div>
+          <h4>Don't Miss Your Deadline</h4>
+          <p>Connecticut has strict statutes of limitations. Collecting records takes time — start now.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PRACTICE AREAS ====== -->
+<section class="practice section-pad" id="practice">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:8px;">
+      <div class="section-label" style="justify-content:center;">Areas of Practice</div>
+      <h2 class="section-title lg">We Handle the Toughest<br>Personal Injury Cases</h2>
+      <p class="section-sub" style="margin:0 auto;">From car accidents to medical malpractice, our firm has decades of experience winning cases across Connecticut.</p>
+    </div>
+    <div class="pa-grid reveal">
+      <div class="pa-card">
+        <div class="pa-icon">🚗</div>
+        <h3>Car Accidents</h3>
+        <p>Aggressive representation for auto collision injuries. We fight insurance companies for maximum recovery.</p>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">🏍</div>
+        <h3>Motorcycle Accidents</h3>
+        <p>Specialized advocacy for riders facing serious injuries and biased insurance adjusters.</p>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">🚛</div>
+        <h3>Truck Accidents</h3>
+        <p>Complex multi-party claims involving commercial carriers, federal regulations, and catastrophic injuries.</p>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">🏥</div>
+        <h3>Medical Malpractice</h3>
+        <p>Doctor, surgical, ER, hospital, and nursing home negligence. Birth injuries and misdiagnosis.</p>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">⚠</div>
+        <h3>Slip, Trip & Fall</h3>
+        <p>Property owner negligence cases — icy sidewalks, wet floors, unsafe premises, and building code violations.</p>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">🧠</div>
+        <h3>Catastrophic Injuries</h3>
+        <p>Brain injuries (TBI), spinal cord injuries, burn injuries, and other life-altering trauma.</p>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">🐕</div>
+        <h3>Dog Bites & Animal Attacks</h3>
+        <p>Connecticut's strict liability for dog owners means strong cases for bite victims.</p>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">⚖</div>
+        <h3>Wrongful Death</h3>
+        <p>Compassionate, aggressive representation for families who have lost a loved one due to negligence.</p>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">🚸</div>
+        <h3>Pedestrian & Bicycle</h3>
+        <p>Protecting vulnerable road users injured by negligent drivers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CASE RESULTS ====== -->
+<section class="results section-pad" id="results">
+  <div class="container">
+    <div class="results-header reveal">
+      <div class="section-label" style="justify-content:center;">Proven Results</div>
+      <h2 class="section-title lg" style="color:var(--white)">Results That Speak<br>for Themselves</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.5);margin:0 auto;">Our attorneys have recovered millions for injured clients across Connecticut. Every case is prepared as if it's going to trial.</p>
+    </div>
+    <div class="results-grid reveal">
+      <div class="result-card">
+        <div class="result-amount">$X.XM</div>
+        <div class="result-type">Motor Vehicle Accident</div>
+        <div class="result-desc">Severe injuries from inattentive motorist</div>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$XXX,XXX</div>
+        <div class="result-type">Medical Malpractice</div>
+        <div class="result-desc">Surgical negligence — full recovery</div>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$XXX,XXX</div>
+        <div class="result-type">Slip & Fall</div>
+        <div class="result-desc">Property owner negligence — premises liability</div>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$XXX,XXX</div>
+        <div class="result-type">Truck Accident</div>
+        <div class="result-desc">Commercial vehicle collision settlement</div>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$XXX,XXX</div>
+        <div class="result-type">Dog Bite</div>
+        <div class="result-desc">Strict liability — animal attack</div>
+      </div>
+    </div>
+    <div class="results-note reveal">
+      <p>⬆ Replace placeholder amounts with your actual settlement/verdict figures. Even ranges (e.g., "$500K–$1M") are powerful. Remove this note when populated.</p>
+      <p style="margin-top:6px;font-size:0.68rem;color:rgba(255,255,255,0.2);">Prior results do not guarantee future outcomes. Each case is unique.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ATTORNEYS ====== -->
+<section class="attorneys section-pad" id="attorneys">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:8px;">
+      <div class="section-label" style="justify-content:center;">Your Legal Team</div>
+      <h2 class="section-title lg">Meet Your Attorneys</h2>
+      <p class="section-sub" style="margin:0 auto;">When you hire HCW, you work directly with experienced partners — not paralegals.</p>
+    </div>
+    <div class="att-grid reveal">
+      <div class="att-card">
+        <div class="att-photo">
+          <div class="img-icon">📷</div>
+          <div class="img-label">Attorney Photo</div>
+          <div class="img-note">Professional headshot of Richard Hastings</div>
+        </div>
+        <div class="att-info">
+          <h3>Richard P. Hastings</h3>
+          <div class="role">Founding Partner</div>
+          <p>Author of 10 books on injury law. Harvard Law School-trained mediator. AV-rated by Martindale-Hubbell. Named CT Super Lawyer and one of the 10 Best PI Attorneys in Connecticut.</p>
+          <div class="att-creds">
+            <span>Harvard Mediator</span><span>10 Books</span><span>AV Rated</span><span>Super Lawyer</span>
+          </div>
+        </div>
+      </div>
+      <div class="att-card">
+        <div class="att-photo">
+          <div class="img-icon">📷</div>
+          <div class="img-label">Attorney Photo</div>
+          <div class="img-note">Professional headshot of Patrick Walsh</div>
+        </div>
+        <div class="att-info">
+          <h3>Patrick J. Walsh</h3>
+          <div class="role">Partner</div>
+          <p>Ranked on National Trial Lawyers' Top 100 for multiple years. Martindale-Hubbell Client Distinction Award recipient. Over 23 years practicing law with compassion and tenacity.</p>
+          <div class="att-creds">
+            <span>Top 100</span><span>Summa Cum Laude</span><span>CT & NY Licensed</span>
+          </div>
+        </div>
+      </div>
+      <div class="att-card">
+        <div class="att-photo">
+          <div class="img-icon">📷</div>
+          <div class="img-label">Attorney Photo</div>
+          <div class="img-note">Professional headshot of George Cohan</div>
+        </div>
+        <div class="att-info">
+          <h3>George M. Cohan</h3>
+          <div class="role">Partner</div>
+          <p>Represented thousands of individuals across a wide range of civil matters. Deep expertise in personal injury, real estate, and litigation throughout Connecticut.</p>
+          <div class="att-creds">
+            <span>CT Licensed</span><span>Decades of Experience</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TESTIMONIALS ====== -->
+<section class="testimonials section-pad" id="testimonials">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:8px;">
+      <div class="section-label" style="justify-content:center;">Client Reviews</div>
+      <h2 class="section-title lg">What Our Clients Say</h2>
+      <p class="section-sub" style="margin:0 auto;">5.0 stars across 116 Google reviews. Real stories from real clients.</p>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">"Attorney Hastings was able to obtain more money than I possibly could have imagined from the insurance company. My brother graduated from Harvard Law and he was amazed at what Attorney Hastings was able to do for me."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">V</div>
+          <div>
+            <div class="testi-name">Verified Client</div>
+            <div class="testi-ctx">Motor Vehicle Accident</div>
+            <div class="testi-verified">✓ Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">"Hastings, Cohan & Walsh is a firm truly 'a cut above' all the others. Attorney Hastings was methodical and completely thorough in preparing my case and held nothing back in the courtroom."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">V</div>
+          <div>
+            <div class="testi-name">Verified Client</div>
+            <div class="testi-ctx">Courtroom Litigation</div>
+            <div class="testi-verified">✓ Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">"Richard and Patrick helped me get the maximum award, in under 12 months. It was extremely impressive and I'd give them my highest recommendation."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">V</div>
+          <div>
+            <div class="testi-name">Verified Client</div>
+            <div class="testi-ctx">Severe Accident Injury — 2016</div>
+            <div class="testi-verified">✓ Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">"Richard Hastings is an amazing lawyer and he always looks out for the best interests of his clients and helped us get a lot of money for our accident case."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">F</div>
+          <div>
+            <div class="testi-name">Fatima</div>
+            <div class="testi-ctx">Accident Case — November 2025</div>
+            <div class="testi-verified">✓ Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">"Honest, trustworthy, and very straightforward. Hastings, Cohan and Walsh are the most caring and personable attorneys you could ever have on your side."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">V</div>
+          <div>
+            <div class="testi-name">Verified Client</div>
+            <div class="testi-ctx">Personal Injury</div>
+            <div class="testi-verified">✓ Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">"I'm 85 and have never had the need for a lawyer. I had an accident and called Hastings, Cohan & Walsh. They had me in their back pocket throughout the process!"</div>
+        <div class="testi-author">
+          <div class="testi-avatar">V</div>
+          <div>
+            <div class="testi-name">Verified Client</div>
+            <div class="testi-ctx">Accident Case</div>
+            <div class="testi-verified">✓ Google Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.75rem;margin-top:24px;font-style:italic;" class="reveal">
+      Consider adding video testimonials for even greater impact. Video testimonials convert at 2× the rate of text.
+    </p>
+  </div>
+</section>
+
+<!-- ====== BLOG ====== -->
+<section class="blog section-pad" id="blog">
+  <div class="container">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:8px;">
+      <div>
+        <div class="section-label">Legal Insights</div>
+        <h2 class="section-title md">From the Blog</h2>
+      </div>
+      <a href="#" class="btn btn-outline-dark btn-arrow" style="margin-bottom:18px;font-size:0.78rem;padding:10px 20px;">All Articles</a>
+    </div>
+    <div class="blog-grid reveal">
+      <div class="blog-card">
+        <div class="blog-thumb">
+          <div class="img-icon">📷</div>
+          <div class="img-label">Blog Image</div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-tag">Car Accidents</div>
+          <h3>What to Do in the First 48 Hours After a Connecticut Car Accident</h3>
+          <p>The steps you take immediately after an accident can make or break your personal injury claim.</p>
+          <div class="blog-meta">By Richard Hastings &bull; 5 min read</div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">
+          <div class="img-icon">📷</div>
+          <div class="img-label">Blog Image</div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-tag">Insurance Tips</div>
+          <h3>Why You Should Never Accept the Insurance Company's First Offer</h3>
+          <p>Insurance adjusters are trained to minimize your payout. Here's how to protect yourself.</p>
+          <div class="blog-meta">By Patrick Walsh &bull; 4 min read</div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">
+          <div class="img-icon">📷</div>
+          <div class="img-label">Blog Image</div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-tag">Medical Malpractice</div>
+          <h3>Understanding Connecticut's Statute of Limitations for Malpractice Claims</h3>
+          <p>Time limits for medical malpractice cases in CT — and why you need to act before it's too late.</p>
+          <div class="blog-meta">By George Cohan &bull; 6 min read</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== GUARANTEE ====== -->
+<section class="guarantee reveal">
+  <div class="container guarantee-inner">
+    <h2>No Cost. No Fee. 30-Day Guarantee.</h2>
+    <p>We work on a contingency fee basis — you pay nothing unless we win. And if you're not completely satisfied within 30 days of hiring us, you can walk away with zero obligation. That's how confident we are in our ability to serve you.</p>
+    <div class="guarantee-badges">
+      <div class="g-badge"><div class="g-badge-circle">$0</div><div class="g-badge-text">No Upfront Cost</div></div>
+      <div class="g-badge"><div class="g-badge-circle">🤝</div><div class="g-badge-text">Contingency Fee</div></div>
+      <div class="g-badge"><div class="g-badge-circle">30</div><div class="g-badge-text">Day Guarantee</div></div>
+      <div class="g-badge"><div class="g-badge-circle">🔒</div><div class="g-badge-text">Confidential</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section class="cta-section">
+  <div class="container cta-content reveal">
+    <div class="section-label" style="justify-content:center;">Take the First Step</div>
+    <h2 class="section-title xl" style="color:var(--white);">Injured? Let's Talk.<br>It Costs Nothing.</h2>
+    <p class="cta-desc">We offer free, confidential consultations — available now. Whether you were in an accident, suffered medical negligence, or lost a loved one, we're here to help you understand your options.</p>
+    <div class="cta-buttons">
+      <a href="#contact" class="btn btn-copper btn-arrow">Start Free Consultation</a>
+      <a href="tel:2034387450" class="btn btn-outline-light">Call Now</a>
+    </div>
+    <a href="tel:2034387450" class="cta-phone">(203) 438-7450</a>
+    <div class="cta-avail">Available Now &bull; No Obligation &bull; Completely Confidential</div>
+  </div>
+</section>
+
+<!-- ====== CONTACT ====== -->
+<section class="contact section-pad" id="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title lg">Free Case<br>Evaluation</h2>
+      <p class="section-sub" style="margin-bottom:32px;">Let us review your case at no cost. We'll give you an honest assessment and explain your options — even if you decide not to hire us.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><h4>Call Us</h4><p><a href="tel:2034387450">(203) 438-7450</a></p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div><h4>Email</h4><p><a href="mailto:info@hcwlaw.com">info@hcwlaw.com</a></p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><h4>Ridgefield Office</h4><p>Ridgefield, CT<br>Serving All of Connecticut</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div><h4>Areas Served</h4><p>Bridgeport, Norwalk, Danbury, Stamford, New Haven, Waterbury, Hartford & all CT</p></div>
+        </div>
+      </div>
+    </div>
+    <!-- SIMPLIFIED SHORT FORM (per critique: shorter homepage form) -->
+    <div class="contact-form-wrap reveal">
+      <h3>Request Your Free Consultation</h3>
+      <p class="sub">Quick form — takes under 30 seconds. We'll call you back promptly.</p>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone *</label>
+            <input type="tel" placeholder="(555) 123-4567" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full">
+            <label>What Caused Your Injury?</label>
+            <select>
+              <option value="">Select one...</option>
+              <option>Car Accident</option>
+              <option>Motorcycle Accident</option>
+              <option>Truck Accident</option>
+              <option>Pedestrian or Bicycle Accident</option>
+              <option>Slip, Trip or Fall</option>
+              <option>Medical Malpractice</option>
+              <option>Dog Bite / Animal Attack</option>
+              <option>Wrongful Death</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full">
+            <label>Brief Description</label>
+            <textarea placeholder="Briefly describe what happened..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-copper btn-arrow" style="width:100%;justify-content:center;">Get My Free Case Review</button>
+        <p style="font-size:0.68rem;color:var(--text-muted);text-align:center;margin-top:10px;">100% confidential. No obligation. We respond same-day.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">Hastings, Cohan <span class="logo-accent">&</span> Walsh</a>
+        <p>Connecticut's trusted personal injury law firm. Harvard-trained negotiators. 10 published books on injury law. Over 30 years combined experience fighting for injured people and their families.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#practice">Practice Areas</a></li>
+          <li><a href="#results">Case Results</a></li>
+          <li><a href="#attorneys">Attorneys</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#blog">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Practice Areas</h4>
+        <ul>
+          <li><a href="#practice">Car Accidents</a></li>
+          <li><a href="#practice">Medical Malpractice</a></li>
+          <li><a href="#practice">Slip & Fall</a></li>
+          <li><a href="#practice">Truck Accidents</a></li>
+          <li><a href="#practice">Wrongful Death</a></li>
+          <li><a href="#practice">Dog Bites</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:2034387450">(203) 438-7450</a></li>
+          <li><a href="mailto:info@hcwlaw.com">info@hcwlaw.com</a></li>
+          <li><a href="#contact">Free Consultation</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Hastings, Cohan & Walsh, LLP. All rights reserved.</span>
+      <span>Disclaimer: Prior results do not guarantee future outcomes.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Preloader
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('preloader').classList.add('hidden'),1200)});
+
+// Navbar scroll
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50)});
+
+// Mobile nav
+function toggleMobileNav(){document.getElementById('mobileNav').classList.add('open')}
+function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open')}
+
+// Scroll reveal
+const revealEls=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible')})},{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+revealEls.forEach(el=>observer.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){window.scrollTo({top:target.getBoundingClientRect().top+window.pageYOffset-76,behavior:'smooth'})}
+  });
+});
+
+// Form
+function handleSubmit(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('button[type="submit"]');
+  btn.textContent='✓ Submitted — We\'ll Call You Soon!';
+  btn.style.background='#1B7340';
+  setTimeout(()=>{btn.innerHTML='Get My Free Case Review <span style="margin-left:6px;">→</span>';btn.style.background=''},4000);
+}
+</script>
+<!-- CHAT WIDGET -->
+<style>
+.chat-fab{position:fixed;bottom:28px;right:28px;z-index:900;width:60px;height:60px;border-radius:50%;background:#B8723B;color:#fff;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(184,114,59,0.35);display:flex;align-items:center;justify-content:center;font-size:1.4rem;transition:all 0.35s}
+.chat-fab:hover{transform:scale(1.08);box-shadow:0 8px 32px rgba(184,114,59,0.45)}
+.chat-fab.hidden{transform:scale(0);opacity:0;pointer-events:none}
+.chat-window{position:fixed;bottom:100px;right:28px;z-index:901;width:370px;max-height:520px;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.18);display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(0.95);opacity:0;visibility:hidden;transition:all 0.35s cubic-bezier(0.25,0.46,0.45,0.94)}
+.chat-window.open{transform:translateY(0) scale(1);opacity:1;visibility:visible}
+.chat-header{background:#1C1C28;padding:20px 20px 16px;display:flex;justify-content:space-between;align-items:flex-start}
+.chat-header-left h3{font-family:var(--serif,'Georgia',serif);font-size:1.2rem;color:#fff;margin-bottom:2px}
+.chat-header-left p{font-size:0.75rem;color:rgba(255,255,255,0.5)}
+.chat-close{background:none;border:none;color:rgba(255,255,255,0.5);font-size:1.1rem;cursor:pointer;padding:4px;transition:color 0.3s}
+.chat-close:hover{color:#fff}
+.chat-online{display:flex;align-items:center;gap:6px;padding:10px 20px;background:#FAF8F5;font-size:0.75rem;color:#5A5A5A;border-bottom:1px solid #E8E3DC}
+.chat-online-dot{width:7px;height:7px;border-radius:50%;background:#38A169;animation:dotPulse 2s infinite}
+@keyframes dotPulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.chat-body{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;max-height:260px;min-height:180px}
+.chat-msg{max-width:82%;padding:10px 14px;border-radius:12px;font-size:0.85rem;line-height:1.5;animation:msgIn 0.3s ease}
+.chat-msg.bot{background:#F5F2EE;color:#1C1C28;align-self:flex-start;border-bottom-left-radius:4px}
+.chat-msg.user{background:#1C1C28;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-msg.confirm{background:#f0fff4;border:1px solid #c6f6d5;color:#276749;align-self:flex-start;border-bottom-left-radius:4px}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.chat-typing{display:flex;gap:4px;align-self:flex-start;padding:10px 16px;background:#F5F2EE;border-radius:12px;border-bottom-left-radius:4px}
+.chat-typing span{width:6px;height:6px;border-radius:50%;background:#aaa;animation:typing 1.2s infinite}
+.chat-typing span:nth-child(2){animation-delay:0.2s}
+.chat-typing span:nth-child(3){animation-delay:0.4s}
+@keyframes typing{0%,100%{opacity:0.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.chat-input-area{padding:14px 16px;border-top:1px solid #E8E3DC;display:flex;gap:8px;align-items:center;background:#fff}
+.chat-input{flex:1;padding:10px 14px;border:1px solid #E8E3DC;border-radius:24px;font-family:var(--sans,sans-serif);font-size:0.85rem;outline:none;transition:border-color 0.3s}
+.chat-input:focus{border-color:#B8723B}
+.chat-send{width:38px;height:38px;border-radius:50%;background:#B8723B;color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.95rem;transition:all 0.3s}
+.chat-send:hover{background:#D4955E}
+.chat-form-group{display:flex;flex-direction:column;gap:4px;width:100%}
+.chat-form-group label{font-size:0.7rem;font-weight:600;color:#5A5A5A;text-transform:uppercase;letter-spacing:0.5px}
+.chat-form-group input{padding:8px 12px;border:1px solid #E8E3DC;border-radius:8px;font-size:0.85rem;outline:none;font-family:var(--sans,sans-serif)}
+.chat-form-group input:focus{border-color:#B8723B}
+.chat-form-btn{width:100%;padding:10px;background:#B8723B;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:0.8rem;cursor:pointer;letter-spacing:0.5px;text-transform:uppercase;transition:background 0.3s;font-family:var(--sans,sans-serif)}
+.chat-form-btn:hover{background:#D4955E}
+@media(max-width:480px){.chat-window{right:12px;left:12px;width:auto;bottom:88px}.chat-fab{bottom:20px;right:20px;width:54px;height:54px}}
+</style>
+
+<button class="chat-fab" id="chatFab" onclick="openChat()" aria-label="Open chat">💬</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-header-left">
+      <h3>We're happy to chat.</h3>
+      <p>We're real people, not bots.</p>
+    </div>
+    <button class="chat-close" onclick="closeChat()">✕</button>
+  </div>
+  <div class="chat-online"><span class="chat-online-dot"></span> Team is online — typically replies in minutes</div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">Hi there! I'm here to help. Before we get started, could I get your name and contact info so we can follow up?</div>
+  </div>
+  <div id="chatInputArea" class="chat-input-area" style="flex-direction:column;gap:10px;padding:16px;">
+    <div class="chat-form-group"><label>Your Name</label><input type="text" id="chatName" placeholder="John Doe"></div>
+    <div class="chat-form-group"><label>Phone or Email</label><input type="text" id="chatContact" placeholder="(555) 123-4567 or email"></div>
+    <button class="chat-form-btn" onclick="submitChatInfo()">Start Chatting →</button>
+  </div>
+</div>
+
+<script>
+let chatState='info';
+function openChat(){document.getElementById('chatWindow').classList.add('open');document.getElementById('chatFab').classList.add('hidden')}
+function closeChat(){document.getElementById('chatWindow').classList.remove('open');document.getElementById('chatFab').classList.remove('hidden')}
+function addMsg(text,cls){const b=document.getElementById('chatBody');const m=document.createElement('div');m.className='chat-msg '+cls;m.textContent=text;b.appendChild(m);b.scrollTop=b.scrollHeight}
+function showTyping(){const b=document.getElementById('chatBody');const t=document.createElement('div');t.className='chat-typing';t.id='typingInd';t.innerHTML='<span></span><span></span><span></span>';b.appendChild(t);b.scrollTop=b.scrollHeight}
+function hideTyping(){const t=document.getElementById('typingInd');if(t)t.remove()}
+function submitChatInfo(){
+  const name=document.getElementById('chatName').value.trim();
+  const contact=document.getElementById('chatContact').value.trim();
+  if(!name||!contact){alert('Please fill in both fields.');return}
+  addMsg('Name: '+name+'\nContact: '+contact,'user');
+  const area=document.getElementById('chatInputArea');
+  area.innerHTML='<input class="chat-input" id="chatMsgInput" placeholder="Type your message..." onkeydown="if(event.key===\'Enter\')sendMsg()"><button class="chat-send" onclick="sendMsg()">➤</button>';
+  area.style.flexDirection='row';area.style.gap='8px';area.style.padding='14px 16px';
+  showTyping();
+  setTimeout(()=>{hideTyping();addMsg('Thanks '+name.split(' ')[0]+'! How can we help you today? Tell us about your injury and we\'ll have an attorney review it.','bot');chatState='chat'},1200);
+}
+function sendMsg(){
+  const input=document.getElementById('chatMsgInput');const msg=input.value.trim();if(!msg)return;
+  addMsg(msg,'user');input.value='';
+  showTyping();
+  setTimeout(()=>{hideTyping();addMsg('Thank you for sharing that. We\'ve captured your message and an attorney will follow up with you shortly. If urgent, call us at (203) 438-7450.','confirm');
+    const area=document.getElementById('chatInputArea');
+    area.innerHTML='<div style="text-align:center;padding:8px;font-size:0.78rem;color:#5A5A5A;">✓ Message received. We\'ll be in touch soon.</div>';
+  },1800);
+}
+</script>
+
+</body>
+</html>
